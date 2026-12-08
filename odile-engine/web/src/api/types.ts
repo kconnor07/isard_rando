@@ -242,7 +242,7 @@ export interface SujetDto {
   reason: string | null;
   angles: { titre: string; angle: string }[];
   topics: string[];
-  kind: 'actu' | 'douleur' | 'local' | 'saison';
+  kind: 'actu' | 'douleur' | 'local' | 'saison' | 'cyber';
   score: number;
   sourcesCount: number;
   createdAt: string;

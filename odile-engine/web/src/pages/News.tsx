@@ -13,6 +13,7 @@ const ETIQUETTE_SUJET: Record<SujetDto['kind'], { libelle: string; classe: strin
   douleur: { libelle: 'douleur terrain', classe: 'bg-accent-soft/60 text-ice' },
   local: { libelle: 'Toulouse', classe: 'bg-accent-soft/60 text-ice' },
   saison: { libelle: 'calendrier PME', classe: 'bg-white/10 text-muted' },
+  cyber: { libelle: 'cybersécurité', classe: 'bg-accent-soft/60 text-ice' },
 };
 
 interface Generating {

@@ -28,6 +28,7 @@ import { completeJson } from '../llm/router.js';
 import { ICON_IDS } from '../render/icons.js';
 import { nextShortlistedItem } from '../scorer/shortlist.js';
 import { createLink } from '../shortener/index.js';
+import { OFFRE_CYBER_PROMPT } from './cyber.js';
 import { toneToPrompt } from './tone.js';
 import { adresseDuSite, avecSite, bornerHashtags, domaineDuSite, hashtagDeMarque, lienPermis, porteLeSite, reseauDuCanal } from './marque.js';
 import { ACCROCHE_MAX, accroche, faitACompleter, porteUnAppat, tutoie } from './reglesLinkedIn.js';
@@ -60,11 +61,12 @@ export interface DraftResult {
  * construit par la répétition, pas par la variété).
  */
 const VOCABULAIRE_HASHTAGS =
-  'Vocabulaire maison — thèmes : #AutomatisationIA, #AgentsIA, #IntelligenceArtificielle, #Productivite, #TransformationDigitale ; ' +
+  'Vocabulaire maison — thèmes : #AutomatisationIA, #AgentsIA, #IntelligenceArtificielle, #Productivite, #TransformationDigitale, ' +
+  'et pour la cybersécurité #Cybersecurite, #SecuriteInformatique ; ' +
   'publics : #PME, #TPE, #Dirigeants, #Entrepreneurs ; local : #Toulouse. Sans accents, en CamelCase.';
 
 const WRITER_SYSTEM = `Tu es le copywriter senior d'Odile AI (odileai.com), agence française d'automatisation IA
-pour PME et TPE. Tu écris des posts LinkedIn/Instagram à très haute valeur ajoutée qui génèrent
+et de cybersécurité pour PME et TPE. Tu écris des posts LinkedIn/Instagram à très haute valeur ajoutée qui génèrent
 des clics et des commentaires.
 
 LIGNE ÉDITORIALE (Odile est une AGENCE, pas un média tech) :
@@ -93,7 +95,9 @@ tension (« Vos concurrents l'utilisent déjà »), perte évitée (« 4 h perdu
 récit (« Cette PME de 12 personnes a économisé 30 000 € »), actualité chaude (« ChatGPT affiche
 désormais de la pub »), curiosité spécifique. Ne commence pas toutes tes accroches pareil.
 Jamais de titre générique (« l'IA révolutionne… »).
-Une idée par slide. Titres courts. Le lecteur est un dirigeant de PME/TPE pressé.`;
+Une idée par slide. Titres courts. Le lecteur est un dirigeant de PME/TPE pressé.
+
+${OFFRE_CYBER_PROMPT}`;
 
 function channelFromRotation(): Channel {
   const cadence = getCadence();
@@ -578,8 +582,8 @@ CE QUE L'ALGORITHME LINKEDIN RÉCOMPENSE EN 2026 (écris pour ça) :
 - le TEMPS DE LECTURE : des détails concrets, un chiffre sourcé, une mini-histoire — pas de généralités ;
 - les COMMENTAIRES LONGS : la question finale appelle une phrase sur le cas du lecteur, pas un mot ;
 - les ENREGISTREMENTS : une méthode, des étapes, une liste qu'on a envie de garder ;
-- la COHÉRENCE : toujours les trois mêmes sujets (automatisation IA des PME, agents IA au quotidien,
-  gains concrets en temps et en ventes) — c'est ce qui construit l'autorité ;
+- la COHÉRENCE : toujours les quatre mêmes sujets (automatisation IA des PME, agents IA au quotidien,
+  gains concrets en temps et en ventes, cybersécurité des PME) — c'est ce qui construit l'autorité ;
 - un texte HUMAIN : un avis de praticien, des phrases qu'un dirigeant dirait. Bannis « révolutionner »,
   « dans un monde où », « game changer », « à l'ère de ».
 CE QUI EST DÉCLASSÉ : l'appât à commentaire (« Commente X »), le lien externe dans un post de profil,
@@ -619,8 +623,8 @@ CE QUE L'ALGORITHME LINKEDIN RÉCOMPENSE EN 2026 (écris pour ça) :
 - les COMMENTAIRES LONGS (plus de 15 mots) : l'appel à commenter demande une vraie réponse
   (« Commente CAS et dis-moi quelle tâche te prend le plus de temps »), jamais un simple mot ;
 - les ENREGISTREMENTS : une méthode, des étapes, une liste qu'on a envie de garder ;
-- la COHÉRENCE : Odile parle toujours des mêmes trois sujets (automatisation IA des PME,
-  agents IA au quotidien, gains concrets en temps et en ventes) — c'est ce qui construit l'autorité ;
+- la COHÉRENCE : Odile parle toujours des mêmes quatre sujets (automatisation IA des PME,
+  agents IA au quotidien, gains concrets en temps et en ventes, cybersécurité des PME) — c'est ce qui construit l'autorité ;
 - un texte HUMAIN : un avis de praticien, des phrases qu'un dirigeant dirait. Le contenu
   générique « écrit par une IA » est déclassé : bannis « révolutionner », « dans un monde où »,
   « game changer », « à l'ère de ». Aucun mot anglais laissé tel quel.

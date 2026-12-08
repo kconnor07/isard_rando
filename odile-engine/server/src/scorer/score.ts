@@ -10,7 +10,7 @@ import { completeJson } from '../llm/router.js';
  * semaine sont renotés avec la nouvelle, et les sujets qui en découlaient sont
  * refaits : sinon les notes de l'ancienne grille restent en tête pendant des jours.
  */
-export const VERSION_GRILLE = 6;
+export const VERSION_GRILLE = 7;
 const CLE_VERSION_GRILLE = 'veille_grille_version';
 
 /**
@@ -41,14 +41,16 @@ export function reprendreSiGrilleChangee(now = new Date()): number {
   return aRenoter.length;
 }
 
-const SYSTEM = `Tu es l'analyste veille d'Odile AI, agence française d'automatisation IA pour les PME et TPE.
-Odile VEND l'implémentation de solutions IA : ses posts ne présentent jamais un outil « en tant
+const SYSTEM = `Tu es l'analyste veille d'Odile AI, agence française d'automatisation IA et de cybersécurité pour les PME et TPE.
+Odile VEND l'implémentation de solutions IA et des prestations de cybersécurité (audit, test d'intrusion,
+supervision, conformité, formation, correction des failles) : ses posts ne présentent jamais un outil « en tant
 qu'actu produit » — ils racontent des bénéfices, des capacités et des résultats d'entreprises.
 Tu évalues des contenus (articles, vidéos, posts sociaux) pour décider lesquels méritent un post.`;
 
 const RUBRIC = `Le lecteur : le dirigeant d'une PME ou TPE française (5 à 50 salariés, artisan, commerçant,
 cabinet, PME industrielle ou de services), sans équipe technique, qui se demande ce que l'IA
-et l'automatisation peuvent faire pour SON entreprise, lundi matin, avec SON budget.
+et l'automatisation peuvent faire pour SON entreprise, lundi matin, avec SON budget — et comment
+éviter qu'une arnaque ou un piratage ne l'arrête.
 
 Note chaque item sur deux axes :
 - "relevance" (0-50) : matière pour un post utile à ce dirigeant.
@@ -59,6 +61,12 @@ Note chaque item sur deux axes :
   AI Act, RGPD, cybersécurité) ; une aide ou un financement ouvert aux PME ; une capacité
   nouvelle qu'il peut utiliser tout de suite sans développeur, décrite par la tâche qu'elle
   règle (devis, relances, support, compta, prospection, recrutement, avis clients) ;
+  LA CYBERSÉCURITÉ QUI TOUCHE UNE PETITE ENTREPRISE — une arnaque qui circule (faux RIB, fraude au
+  président, faux conseiller bancaire, hameçonnage), une attaque ou une fuite de données chez une PME,
+  une collectivité, un hôpital ou un service que les entreprises utilisent, une alerte du CERT-FR,
+  de l'ANSSI ou de Cybermalveillance sur un logiciel courant en PME (messagerie, Microsoft 365,
+  WordPress, pare-feu, logiciel de compta ou de paie), une échéance NIS2 ou RGPD, un chiffre sur les
+  PME et la cybersécurité : dès qu'on peut en tirer un réflexe que le dirigeant applique lui-même ;
   l'économie de Toulouse et de l'Occitanie ; et L'ACTUALITÉ IA DONT TOUT LE MONDE PARLE EN CE
   MOMENT — une nouveauté, une fonctionnalité ou un incident chez OpenAI/ChatGPT, Google/Gemini,
   Anthropic/Claude, Mistral, Microsoft/Copilot ou Meta, un outil IA qui devient viral, une
@@ -73,6 +81,9 @@ Note chaque item sur deux axes :
   (milliers d'étoiles en quelques jours, repris par plusieurs médias : c'est l'actu dont on parle) ;
   15-34 quand il faut un développeur mais que l'usage métier est clair ; 0-14 pour une brique
   technique que seuls des développeurs comprennent.
+  En cybersécurité, 0-14 pour ce qu'un dirigeant ne peut ni comprendre ni utiliser : un bulletin de
+  faille purement technique (numéro CVE, correctif d'un produit de centre de données), une campagne
+  d'espionnage entre États, un outil ou une technique d'attaque décrits pour des spécialistes.
   0-14 : ce qui ne change rien pour lui — levée de fonds, valorisation ou chiffre d'affaires
   d'une start-up peu connue, benchmark ou classement technique sans usage, recherche fondamentale,
   géopolitique sans effet sur les entreprises, gadget grand public, grand groupe (banque, CAC 40)

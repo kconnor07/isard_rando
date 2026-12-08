@@ -14,6 +14,7 @@ import { db, schema } from '../db/client.js';
 import { logger } from '../lib/logger.js';
 import { completeJson } from '../llm/router.js';
 import { normalizeTitle, titleSimilarity } from '../scraper/dedupe.js';
+import { rendezVousCyberDuMoment } from '../scraper/cyber.js';
 import { marronniersDuMoment } from '../scraper/saison.js';
 
 /** Un tableau d'identifiants en JSON, ou rien. */
@@ -185,6 +186,8 @@ export interface SujetsSummary {
   crees: number;
   ecartesDejaTraites: number;
   saison: number;
+  /** rendez-vous cybersécurité proposés */
+  cyber: number;
 }
 
 /**
@@ -228,7 +231,7 @@ export async function construireSujets(now = new Date()): Promise<SujetsSummary>
     .filter((g) => g.itemIds.length >= 2 || g.medias >= 2 || g.chaud || g.score >= 75)
     .slice(0, MAX_SUJETS);
 
-  const resume: SujetsSummary = { groupes: groupes.length, crees: 0, ecartesDejaTraites: 0, saison: 0 };
+  const resume: SujetsSummary = { groupes: groupes.length, crees: 0, ecartesDejaTraites: 0, saison: 0, cyber: 0 };
   const deja = dejaTraite(now);
 
   if (groupes.length > 0) {
@@ -315,6 +318,21 @@ ${liste}`,
     })) resume.saison++;
   }
 
+  // Les rendez-vous cybersécurité : la checklist, puis deux rubriques qui tournent chaque semaine.
+  for (const r of rendezVousCyberDuMoment(now)) {
+    if (ressembleADejaTraite(r.label, deja)) continue;
+    if (enregistrerSujet({
+      label: r.label,
+      reason: r.reason,
+      angles: r.angles,
+      topics: r.topics,
+      itemIds: [],
+      sourcesCount: 0,
+      score: 58,
+      kind: 'cyber',
+    })) resume.cyber++;
+  }
+
   return resume;
 }
 
@@ -326,7 +344,7 @@ interface SujetAEnregistrer {
   itemIds: number[];
   sourcesCount: number;
   score: number;
-  kind: 'actu' | 'douleur' | 'local' | 'saison';
+  kind: 'actu' | 'douleur' | 'local' | 'saison' | 'cyber';
 }
 
 /**
@@ -512,7 +530,7 @@ export function sujetsDuMoment(limit = 12, now = new Date()) {
             .sort()
         : [];
       // Un sujet de saison n'a pas d'article : il vit au rythme du calendrier.
-      const fraicheur = s.kind === 'saison' ? 1 : fraicheurSujet(dates.at(-1) ?? null, now);
+      const fraicheur = s.kind === 'saison' || s.kind === 'cyber' ? 1 : fraicheurSujet(dates.at(-1) ?? null, now);
       const topics = idsTopics(s.topics);
       // Un thème déjà publié ces derniers jours passe au second plan (pas interdit :
       // une vraie nouveauté sur le même thème peut encore passer devant).

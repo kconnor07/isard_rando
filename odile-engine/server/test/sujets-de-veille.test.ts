@@ -90,6 +90,12 @@ describe('construction et vie des sujets', async () => {
     expect(itemPrincipal(actu.id)).toBe(actu.items.sort((a, b) => a.id - b.id)[0]!.id);
     // Un sujet de saison n'a pas d'article : c'est normal, il se traite quand même
     expect(sujets.find((s) => s.kind === 'saison')!.items).toEqual([]);
+    // Les rendez-vous cybersécurité s'ajoutent de la même façon : la checklist et deux rubriques
+    expect(r.cyber).toBe(3);
+    const cyber = sujetsDuMoment(50).filter((s) => s.kind === 'cyber');
+    expect(cyber).toHaveLength(3);
+    expect(cyber.some((s) => s.label.startsWith('La checklist cybersécurité'))).toBe(true);
+    expect(cyber.every((s) => s.angles.length === 3 && s.items.length === 0)).toBe(true);
   });
 
   it('relancer la construction ne duplique pas les sujets', async () => {

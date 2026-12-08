@@ -30,6 +30,13 @@ const RECHERCHES_ACTUS: [string, string, number][] = [
   ['Actus · facturation électronique', 'facturation électronique PME', 1.3],
   ['Actus · AI Act & PME', 'AI Act PME', 1.2],
   ['Actus · Toulouse & IA', 'Toulouse intelligence artificielle', 1.4],
+  // Cybersécurité : ce qui arrive aux entreprises françaises, et les arnaques qui circulent.
+  ['Actus · cyberattaques & PME', 'cyberattaque PME', 1.3],
+  ['Actus · rançongiciels', 'rançongiciel entreprise', 1.2],
+  ['Actus · fuites de données', 'fuite de données entreprise', 1.2],
+  ['Actus · fraude au président', 'arnaque au président entreprise', 1.2],
+  ['Actus · NIS2 & PME', 'NIS2 PME', 1.2],
+  ['Actus · cyberattaques en Occitanie', 'cyberattaque Occitanie', 1.3],
 ];
 
 /**
@@ -179,6 +186,21 @@ export const SEED_SOURCES: SeedSource[] = [
   { name: 'DGE · entreprises.gouv.fr', kind: 'rss', url: 'https://www.entreprises.gouv.fr/rss.xml', lang: 'fr', weight: 0.8 },
   { name: 'CNIL', kind: 'rss', url: 'https://www.cnil.fr/fr/rss.xml', lang: 'fr', weight: 1.0 },
   { name: 'Hub France IA', kind: 'rss', url: 'https://www.hub-franceia.fr/feed/', lang: 'fr', weight: 0.7 },
+  // Veille v7 — la cybersécurité des petites entreprises : d'abord les sources publiques qui
+  // parlent aux dirigeants (Cybermalveillance), puis les alertes (CERT-FR), la presse française
+  // qui raconte les attaques, et la presse anglophone d'où partent les grosses affaires.
+  { name: 'Cybermalveillance.gouv.fr', kind: 'rss', url: 'https://www.cybermalveillance.gouv.fr/feed/atom-flux-actualites', lang: 'fr', weight: 1.2 },
+  { name: 'CERT-FR · alertes', kind: 'rss', url: 'https://www.cert.ssi.gouv.fr/alerte/feed/', lang: 'fr', weight: 1.0 },
+  { name: 'CERT-FR · actualités', kind: 'rss', url: 'https://www.cert.ssi.gouv.fr/actualite/feed/', lang: 'fr', weight: 0.9 },
+  { name: 'ZATAZ', kind: 'rss', url: 'https://www.zataz.com/feed/', lang: 'fr', weight: 0.9 },
+  { name: 'Le Monde Informatique · sécurité', kind: 'rss', url: 'https://www.lemondeinformatique.fr/flux-rss/thematique/securite/rss.xml', lang: 'fr', weight: 0.9 },
+  { name: 'Numerama · cyberguerre', kind: 'rss', url: 'https://www.numerama.com/cyberguerre/feed/', lang: 'fr', weight: 0.9 },
+  { name: '01net · sécurité', kind: 'rss', url: 'https://www.01net.com/actualites/securite/feed/', lang: 'fr', weight: 0.8 },
+  { name: 'IT-Connect', kind: 'rss', url: 'https://www.it-connect.fr/feed/', lang: 'fr', weight: 0.7 },
+  { name: 'BleepingComputer', kind: 'rss', url: 'https://www.bleepingcomputer.com/feed/', lang: 'en', weight: 0.8 },
+  { name: 'Krebs on Security', kind: 'rss', url: 'https://krebsonsecurity.com/feed/', lang: 'en', weight: 0.7 },
+  { name: 'The Hacker News', kind: 'rss', url: 'https://feeds.feedburner.com/TheHackersNews', lang: 'en', weight: 0.6 },
+  { name: 'Have I Been Pwned · fuites', kind: 'rss', url: 'https://feeds.feedburner.com/HaveIBeenPwnedLatestBreaches', lang: 'en', weight: 0.8 },
   // Veille v6 — les signaux sociaux ouverts : Bluesky (une requête par entité, les meilleurs
   // posts des 24 dernières heures ; X ne se lit plus gratuitement) et les liens que le
   // Fédivers partage le plus. Un lien déjà en base compte alors comme un écho de plus.

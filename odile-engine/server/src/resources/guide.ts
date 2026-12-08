@@ -18,6 +18,7 @@ import { getBrand, getDefaultTheme, getDmTriggers } from '../db/settingsRepo.js'
 import { verifierBudget, BudgetDepasseError } from '../lib/llmBudget.js';
 import { logger } from '../lib/logger.js';
 import { createLink } from '../shortener/index.js';
+import { estSujetCyber, REPERES_CYBER_PROMPT } from '../writer/cyber.js';
 import { completeJson } from '../llm/router.js';
 import { getBrowser } from '../render/browser.js';
 import { buildCustomThemeCss, getCustomTheme } from '../render/custom-theme.js';
@@ -76,7 +77,9 @@ Règles :
 — aucune promesse commerciale creuse, aucun jargon, aucune phrase recopiée de la source ;
 — 3 à 7 sections, chacune avec un corps de texte suivi de 2 à 5 étapes actionnables ;
 — une checklist finale de 3 à 8 lignes, chacune vérifiable d'un coup d'œil ;
-— la conclusion rappelle en deux phrases ce que ${args.marque} peut faire ensuite, sans insister.`;
+— la conclusion rappelle en deux phrases ce que ${args.marque} peut faire ensuite, sans insister.${
+    estSujetCyber(`${args.titre} ${args.hook} ${args.caption}`) ? `\n\n${REPERES_CYBER_PROMPT}` : ''
+  }`;
   const { value } = await completeJson(
     { task: 'writing', label: 'post:guide', prompt, maxTokens: 3400 },
     guideSchema,

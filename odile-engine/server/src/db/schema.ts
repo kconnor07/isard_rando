@@ -110,7 +110,7 @@ export const newsSubjects = sqliteTable(
     itemIds: text('item_ids').notNull().default('[]'),
     sourcesCount: integer('sources_count').notNull().default(0),
     score: real('score').notNull().default(0),
-    kind: text('kind', { enum: ['actu', 'douleur', 'local', 'saison'] }).notNull().default('actu'),
+    kind: text('kind', { enum: ['actu', 'douleur', 'local', 'saison', 'cyber'] }).notNull().default('actu'),
     status: text('status', { enum: ['nouveau', 'utilise', 'ecarte'] }).notNull().default('nouveau'),
     postId: integer('post_id'),
     createdAt: text('created_at').notNull().$defaultFn(now),

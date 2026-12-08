@@ -128,7 +128,7 @@ export function registerNewsRoutes(app: FastifyInstance): void {
   /** Reconstruit les sujets à partir des items de la semaine (sinon, cron quotidien). */
   app.post('/api/news/sujets/refresh', async () => {
     const r = await runJob('sujets', () => construireSujets());
-    return r.result ?? { groupes: 0, crees: 0, ecartesDejaTraites: 0, saison: 0 };
+    return r.result ?? { groupes: 0, crees: 0, ecartesDejaTraites: 0, saison: 0, cyber: 0 };
   });
 
   /** Écrit un post sur ce sujet, sous l'angle choisi. */

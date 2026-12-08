@@ -57,7 +57,7 @@ export async function regeneratePart(opts: RegenerateOptions): Promise<{ ok: tru
       task: 'writing',
       label: 'post:regeneration',
       tier: 'best',
-      system: `Tu réécris UNE slide d'un carrousel ${post.platform} d'Odile AI (agence IA pour PME). Slide de type "${current.kind}".`,
+      system: `Tu réécris UNE slide d'un carrousel ${post.platform} d'Odile AI (agence d'automatisation IA et de cybersécurité pour PME). Slide de type "${current.kind}".`,
       prompt: `Contenu actuel de la slide (JSON) :\n${JSON.stringify(current, null, 2)}\n\nTon :\n${toneToPrompt(
         tone,
       )}\n\n${
